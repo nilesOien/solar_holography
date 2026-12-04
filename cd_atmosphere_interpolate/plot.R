@@ -24,8 +24,8 @@ if (!dir.exists(output_dir)) {
 
 x <- read.table(input_file, header=TRUE)
 
-plot_size_x <- 800
-plot_size_y <- 400
+plot_size_x <- 1000
+plot_size_y <- 600
 
 depth_step <- (x$depth[2]-x$depth[1])/1000.0
 
