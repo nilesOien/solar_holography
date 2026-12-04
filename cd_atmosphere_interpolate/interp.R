@@ -7,8 +7,8 @@
 args <- commandArgs(trailingOnly = TRUE)
 
 # Validate argument count
-if (length(args) < 2) {
-  stop("Usage: interp.R <start depth Km> <end depth> <depth step> <output file>", call. = FALSE)
+if (length(args) < 4) {
+  stop("Usage: interp.R <start depth m> <end depth> <depth step> <output file>", call. = FALSE)
 }
 
 startDepth <- as.numeric(args[1])
@@ -16,8 +16,8 @@ endDepth <- as.numeric(args[2])
 stepDepth <- as.numeric(args[3])
 outFile <- args[4]
 
-# Solar radius in cm
-solar_radius <- 6.9599036e+10
+# Solar radius in m
+solar_radius <- 6.9599036e+08
 
 # Read the multi-column table edited_cd_atmosphere that represents the solar atmosphere
 df <- read.table("edited_cd_atmosphere", header = TRUE)
@@ -27,7 +27,7 @@ df$one_minus_r_on_R <- df$one_minus_r_on_R * solar_radius
 colnames(df)[colnames(df) == "one_minus_r_on_R"] <- "depth"
 
 # Change depth units from cm to km
-df$depth <- df$depth / 100000.0
+# df$depth <- df$depth / 100000.0
 
 # Define the original axis column and the target regular axis
 x_col <- "depth"

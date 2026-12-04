@@ -6,6 +6,9 @@
 // Function to read the interpolated solar atmosphere from a file.
 int read_atmosphere(char *filename, atmosphere_t *atmos){
 
+ // Set the count in the return structure to 0
+ atmos->num_entries = 0; 
+
  // Open the file.
  FILE *fp = fopen(filename,"r");
  if (fp == NULL){
@@ -37,19 +40,20 @@ int read_atmosphere(char *filename, atmosphere_t *atmos){
  // Read the data. The entries are :
  // depth m_on_M pressure rho temperature soundspeed gravity A H_rho_on_R N_squared    
  int line_num=0;
+ int read_offset=0;
  while(NULL != fgets(line, 1024, fp)){
   line_num++;
   if (line_num == 1) continue; // Skip header line.
 
-  int i = line_num-1;
   if (10 != sscanf(line,"%f %f %f %f %f %f %f %f %f %f",
-                   atmos->depth+i, atmos->m_on_M+i, atmos->pressure+i, atmos->rho+i,
-                   atmos->temperature+i, atmos->soundspeed+i, atmos->gravity+i,
-                   atmos->A+i, atmos->H_rho_on_R+i, atmos->N_squared+i)){
+                   atmos->depth+read_offset, atmos->m_on_M+read_offset, atmos->pressure+read_offset, atmos->rho+read_offset,
+                   atmos->temperature+read_offset, atmos->soundspeed+read_offset, atmos->gravity+read_offset,
+                   atmos->A+read_offset, atmos->H_rho_on_R+read_offset, atmos->N_squared+read_offset)){
    fclose(fp);
    fprintf(stderr, "Failed to read line %d of %s\n", line_num, filename);
    return -1;
   }
+  read_offset++;
  }
 
  atmos->num_entries = num_entries; 

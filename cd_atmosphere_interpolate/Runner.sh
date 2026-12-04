@@ -1,13 +1,31 @@
 #!/bin/bash
 
-# Delete prior output.
-rm -f interpolated_atmosphere_250
+# Driving script. If you give this an argument on the command line 
+# then it will display the plots.
 
-# Interpolate data onto a regular grid.
-./interp.R 0.0 350000.0 250 interpolated_atmosphere_250
+# Build the C, if needed.
+make
+
+# Delete prior output.
+rm -rf interpolated_atmosphere_top_5 top_5_plots
+
+# Interpolate data onto a regular grid. Roughly top five percent of the sun.
+./interp.R 0.0 35000000.0 10000.0 interpolated_atmosphere_top_5
 
 # Run the C reading routines on the interpolated data, just to test.
-./read_atmosphere_test interpolated_atmosphere_250
+./read_atmosphere_test interpolated_atmosphere_top_5
+
+# Make plots of the interpolated data.
+./plot.R interpolated_atmosphere_top_5 top_5_plots
+
+if [ "$#" -gt 0 ]
+then
+ for plot in top_5_plots/*.png
+ do
+  echo $plot
+  display "$plot"
+ done
+fi
 
 exit 0
 
