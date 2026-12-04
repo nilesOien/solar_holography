@@ -23,7 +23,14 @@ then
  for plot in top_5_plots/*.png
  do
   echo $plot
-  display "$plot"
+  if [ "$#" -gt 1 ]
+  then
+   # Two args means using "open" on a mac
+   open "$plot"
+  else
+   # Use "display" on linux
+   display "$plot"
+  fi
  done
 fi
 
