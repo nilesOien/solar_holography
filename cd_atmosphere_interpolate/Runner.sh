@@ -1,7 +1,8 @@
 #!/bin/bash
 
-# Driving script. If you give this an argument on the command line 
-# then it will display the plots.
+# Driving script. If you give this one argument on the command line,
+# then it will display the plots on linux using "display". Two arguments will do the same
+# on a Mac using "open"
 
 # Build the C, if needed.
 make
