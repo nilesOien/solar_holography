@@ -53,8 +53,6 @@ plot(y$depth[ind]/1000.0, y$pressure[ind], pch=3, col='green',
      main="", axes=FALSE, ann=FALSE,
      ylim=c(data_min, data_max), xlim=c(depth_min, depth_max))
 
-
-
 # Rho 
 output_file <- paste(sep='', output_dir, "/", "rho.png")
 png(output_file, height=plot_size_y, width=plot_size_x)
@@ -83,7 +81,6 @@ plot(y$depth[ind]/1000.0, y$temperature[ind], pch=3, col='green',
      main="", axes=FALSE, ann=FALSE,
      ylim=c(data_min, data_max), xlim=c(depth_min, depth_max))
 
-
 # Soundspeed
 output_file <- paste(sep='', output_dir, "/", "soundspeed.png")
 png(output_file, height=plot_size_y, width=plot_size_x)
@@ -111,12 +108,6 @@ ind <- seq(1,length(x$gravity), by=30)
 plot(y$depth[ind]/1000.0, y$gravity[ind], pch=3, col='green',
      main="", axes=FALSE, ann=FALSE,
      ylim=c(data_min, data_max), xlim=c(depth_min, depth_max))
-
-
-
-
-#plot(x$depth/1000.0, x$gravity, type='l', col='red', xlab="Depth (Km)", ylab="Gravity",
-#     main=paste(input_file, "gravity"), sub=paste(length(x$depth), "depth steps of", depth_step, "Km"))
 
 q(save='no')
 
