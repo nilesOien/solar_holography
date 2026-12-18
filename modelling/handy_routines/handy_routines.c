@@ -161,7 +161,48 @@ void smooth2D(float *field, unsigned int nx, unsigned int ny, int width_index){
   return;
 }
 
+/* Routine to return the rate of change of a one dimentional array. Space must be 
+ * allocated by the caller for the result. The array is passed in in the y array. The
+ * step in x is assumed constant and is passed in in the dx variable. The length
+ * of the array is passed in in the n variable. The result is returned in the dydx variable.
+ */
+void rate_of_change_1d_const_step(float *y, float dx, int n, float *dydx){
 
+  /* For most of the array do a centered difference. */
+  for (int i=1; i < n-1; i++){
+    float dy = y[i+1] - y[i-1];
+    dydx[i]=dy/(2.0*dx);
+  }
 
+  /* Deal with the end points with an off-center estimate. */
+  dydx[0]   = (y[1]   - y[0])  /dx;
+  dydx[n-1] = (y[n-1] - y[n-2])/dx;
+
+  return;
+
+}
+
+/* Routine to return the rate of change given two one dimentional arrays for x and y. Space must be 
+ * allocated by the caller for the result. The array is passed in in the y and x arrays. The
+ * step in x can thus vary, but it is assumed that x is monotonic increasing with non-zero increment.
+ * The length of both arrays is passed in in the n variable.
+ * The result is returned in the dydx variable.
+ */
+void rate_of_change_1d_varied_step(float *y, float *x, int n, float *dydx){
+
+  /* For most of the array do a centered difference. */
+  for (int i=1; i < n-1; i++){
+    float dy = y[i+1] - y[i-1];
+    float dx = x[i+1] - x[i-1];
+    dydx[i]=dy/dx;
+  }
+
+  /* Deal with the end points with an off-center estimate. */
+  dydx[0]   = (y[1]   - y[0])  /(x[1]   - x[0]);
+  dydx[n-1] = (y[n-1] - y[n-2])/(x[n-1] - x[n-2]);
+
+  return;
+
+}
 
 

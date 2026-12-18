@@ -13,7 +13,7 @@ then
 fi
 
 # Delete any prior output (although make clean should have done this)
-rm -f *.ppm *.jpg
+rm -f *.ppm *.jpg *.png *.csv
 
 # Run the test program.
 echo Running C program
@@ -26,6 +26,8 @@ do
  base=`basename "$file" .ppm`
  magick "$base".ppm "$base".jpg
 done
+
+./rates_of_change.R 
 
 echo
 echo Finished.

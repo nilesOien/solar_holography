@@ -20,6 +20,16 @@ int main(int argc, char *argv[]){
   float pi=3.1415927;
   float distY;
 
+  /* Stuff for one dimensional arrays */
+  float *y;
+  float *x;
+  float *dydx;
+  float x_step = 0.1;
+  float k = 0.1;
+  int arrsize=256;
+  float x_center = arrsize * x_step / 2.0;
+  float x_val;
+
   fprintf(stdout, "Testing handy routines\n");
 
   field = allocate_2d_array(nx, ny);
@@ -29,6 +39,9 @@ int main(int argc, char *argv[]){
   grad2_y_field = allocate_2d_array(nx, ny);
   laplacian = allocate_2d_array(nx, ny);
 
+  y = (float *)calloc(arrsize, sizeof(float));
+  x = (float *)calloc(arrsize, sizeof(float));
+  dydx = (float *)calloc(arrsize, sizeof(float));
 
   /* Set up a field that varies sinusoidally in X and exponentially in negative Y squared */
   for (ix=0; ix < nx; ix++){
@@ -68,10 +81,40 @@ int main(int argc, char *argv[]){
     fprintf(stderr,"Failed to save laplacian.ppm");
   }
 
+
+  /* Test the one dimentional derivative routines. */
+
+  /* Set up a function between X and Y */
+  for (int i=0; i < arrsize; i++){
+    x_val = i*x_step - x_center;
+    x[i] = x_val;
+    y[i] = exp(-k*x_val*x_val);
+  }
+
+  rate_of_change_1d_const_step(y, x_step, arrsize, dydx);
+  FILE *fp = fopen("rate_of_change_1d_const_step.csv", "w");
+  fprintf(fp,"x,y,dydx\n");
+  for(int i=0; i < arrsize; i++)
+    fprintf(fp,"%g,%g,%g\n", x[i], y[i], dydx[i]);
+  fclose(fp);
+
+  for (int i=0; i < arrsize; i++)
+    dydx[i]=-1000.0;
+
+  rate_of_change_1d_varied_step(y, x, arrsize, dydx);
+  fp = fopen("rate_of_change_1d_varied_step.csv", "w");
+  fprintf(fp,"x,y,dydx\n");
+  for(int i=0; i < arrsize; i++)
+    fprintf(fp,"%g,%g,%g\n", x[i], y[i], dydx[i]);
+  fclose(fp);
+
+
+
+
   fprintf(stdout, "Finishing C program\n");
   free(field);     free(grad_x_field);  free(grad_y_field);
   free(laplacian); free(grad2_x_field); free(grad2_y_field);
-
+  free(x);         free(y);             free(dydx);
 
   return 0;
 

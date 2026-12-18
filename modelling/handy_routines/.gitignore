@@ -1,3 +1,5 @@
 *.jpg
 *.ppm
+*.png
+*.csv
 testprog

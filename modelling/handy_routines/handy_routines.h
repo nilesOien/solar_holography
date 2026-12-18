@@ -22,3 +22,19 @@ int savePPM(char *filename, float *field, unsigned int nx, unsigned int ny, floa
 in pixels, setting it to 1 means smoothing will run over i-1 to 1+1, a 3x3 box. */
 void smooth2D(float *field, unsigned int nx, unsigned int ny, int width_index);
 
+/* Routine to return the rate of change of a one dimentional array. Space must be 
+ * allocated by the caller for the result. The array is passed in in the y array. The
+ * step in x is assumed constant and is passed in in the dx variable. The length
+ * of the array is passed in in the n variable. The result is returned in the dydx variable.
+ */
+void rate_of_change_1d_const_step(float *y, float dx, int n, float *dydx);
+
+/* Routine to return the rate of change given two one dimentional arrays for x and y. Space must be 
+ * allocated by the caller for the result. The array is passed in in the y and x arrays. The
+ * step in x can thus vary, but it is assumed that x is monotonic increasing with non-zero increment.
+ * The length of both arrays is passed in in the n variable.
+ * The result is returned in the dydx variable.
+ */
+void rate_of_change_1d_varied_step(float *y, float *x, int n, float *dydx);
+
+
