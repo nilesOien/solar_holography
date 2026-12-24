@@ -38,3 +38,9 @@ void rate_of_change_1d_const_step(float *y, float dx, int n, float *dydx);
 void rate_of_change_1d_varied_step(float *y, float *x, int n, float *dydx);
 
 
+/* Copy one array into another */
+void copy_array(float *destination, float *source, int array_len);
+
+
+
+

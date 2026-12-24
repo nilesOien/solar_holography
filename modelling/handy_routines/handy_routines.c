@@ -205,4 +205,18 @@ void rate_of_change_1d_varied_step(float *y, float *x, int n, float *dydx){
 
 }
 
+/* Copy one array into another */
+void copy_array(float *destination, float *source, int array_len){
+
+  for (int i=0; i < array_len; i++){
+    destination[i] = source[i];
+  }
+
+  return;
+
+}
+
+
+
+
 

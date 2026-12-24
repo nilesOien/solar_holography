@@ -29,6 +29,7 @@ int main(int argc, char *argv[]){
   int arrsize=256;
   float x_center = arrsize * x_step / 2.0;
   float x_val;
+  int nGood;
 
   fprintf(stdout, "Testing handy routines\n");
 
@@ -108,8 +109,26 @@ int main(int argc, char *argv[]){
     fprintf(fp,"%g,%g,%g\n", x[i], y[i], dydx[i]);
   fclose(fp);
 
+  /* Test array copy */
 
+  for (int i=0; i < arrsize; i++){
+    x[i]=i;
+    y[i]=0.0;
+  }
 
+  copy_array(y,x,arrsize);
+
+  nGood=0;
+  for (int i=0; i < arrsize; i++){
+    if (y[i] != i){
+      fprintf(stderr,"Array copy error : expected %d got %g\n", i, y[i]);
+    } else {
+      nGood++;
+    }
+  }
+
+  if (nGood == arrsize)
+    fprintf(stdout, "Array copy OK\n");
 
   fprintf(stdout, "Finishing C program\n");
   free(field);     free(grad_x_field);  free(grad_y_field);
