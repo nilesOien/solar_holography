@@ -1,5 +1,6 @@
 #!/bin/bash
 
+rm -f stop.flag
 rm -rf outputs
 mkdir -p outputs/data 
 
